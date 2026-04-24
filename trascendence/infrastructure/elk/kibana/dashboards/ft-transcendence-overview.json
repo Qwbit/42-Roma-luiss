@@ -1,0 +1,80 @@
+{
+  "version": "8.11.0",
+  "objects": [
+    {
+      "id": "ft-transcendence-overview",
+      "type": "dashboard",
+      "attributes": {
+        "title": "ft_transcendence - System Overview",
+        "description": "Main dashboard for monitoring the ft_transcendence application",
+        "panelsJSON": "[{\"version\":\"8.11.0\",\"gridData\":{\"x\":0,\"y\":0,\"w\":24,\"h\":15,\"i\":\"1\"},\"panelIndex\":\"1\",\"embeddableConfig\":{},\"panelRefName\":\"panel_1\"},{\"version\":\"8.11.0\",\"gridData\":{\"x\":24,\"y\":0,\"w\":24,\"h\":15,\"i\":\"2\"},\"panelIndex\":\"2\",\"embeddableConfig\":{},\"panelRefName\":\"panel_2\"},{\"version\":\"8.11.0\",\"gridData\":{\"x\":0,\"y\":15,\"w\":48,\"h\":15,\"i\":\"3\"},\"panelIndex\":\"3\",\"embeddableConfig\":{},\"panelRefName\":\"panel_3\"}]",
+        "timeRestore": false,
+        "timeTo": "now",
+        "timeFrom": "now-24h",
+        "refreshInterval": {
+          "pause": false,
+          "value": 30000
+        },
+        "kibanaSavedObjectMeta": {
+          "searchSourceJSON": "{\"query\":{\"match_all\":{}},\"filter\":[]}"
+        }
+      },
+      "references": [
+        {
+          "name": "panel_1",
+          "type": "visualization",
+          "id": "service-status-pie"
+        },
+        {
+          "name": "panel_2",
+          "type": "visualization",
+          "id": "error-rate-timeline"
+        },
+        {
+          "name": "panel_3",
+          "type": "visualization",
+          "id": "request-volume-histogram"
+        }
+      ]
+    },
+    {
+      "id": "service-status-pie",
+      "type": "visualization",
+      "attributes": {
+        "title": "Service Status Distribution",
+        "visState": "{\"title\":\"Service Status Distribution\",\"type\":\"pie\",\"aggs\":[{\"id\":\"1\",\"type\":\"count\",\"schema\":\"metric\",\"params\":{}},{\"id\":\"2\",\"type\":\"terms\",\"schema\":\"segment\",\"params\":{\"field\":\"service.keyword\",\"size\":10,\"order\":\"desc\",\"orderBy\":\"1\"}}]}",
+        "uiStateJSON": "{}",
+        "description": "Distribution of log entries by service",
+        "kibanaSavedObjectMeta": {
+          "searchSourceJSON": "{\"index\":\"ft-transcendence-*\",\"query\":{\"match_all\":{}},\"filter\":[]}"
+        }
+      }
+    },
+    {
+      "id": "error-rate-timeline",
+      "type": "visualization",
+      "attributes": {
+        "title": "Error Rate Over Time",
+        "visState": "{\"title\":\"Error Rate Over Time\",\"type\":\"line\",\"aggs\":[{\"id\":\"1\",\"type\":\"count\",\"schema\":\"metric\",\"params\":{}},{\"id\":\"2\",\"type\":\"date_histogram\",\"schema\":\"segment\",\"params\":{\"field\":\"@timestamp\",\"interval\":\"auto\",\"min_doc_count\":1}}]}",
+        "uiStateJSON": "{}",
+        "description": "Timeline showing error rates across all services",
+        "kibanaSavedObjectMeta": {
+          "searchSourceJSON": "{\"index\":\"ft-transcendence-*\",\"query\":{\"bool\":{\"must\":[{\"match\":{\"log_level\":\"error\"}}]}},\"filter\":[]}"
+        }
+      }
+    },
+    {
+      "id": "request-volume-histogram",
+      "type": "visualization",
+      "attributes": {
+        "title": "Request Volume by Service",
+        "visState": "{\"title\":\"Request Volume by Service\",\"type\":\"histogram\",\"aggs\":[{\"id\":\"1\",\"type\":\"count\",\"schema\":\"metric\",\"params\":{}},{\"id\":\"2\",\"type\":\"terms\",\"schema\":\"segment\",\"params\":{\"field\":\"service.keyword\",\"size\":10,\"order\":\"desc\",\"orderBy\":\"1\"}},{\"id\":\"3\",\"type\":\"date_histogram\",\"schema\":\"group\",\"params\":{\"field\":\"@timestamp\",\"interval\":\"auto\",\"min_doc_count\":1}}]}",
+        "uiStateJSON": "{}",
+        "description": "Request volume histogram by service over time",
+        "kibanaSavedObjectMeta": {
+          "searchSourceJSON": "{\"index\":\"ft-transcendence-*\",\"query\":{\"match_all\":{}},\"filter\":[]}"
+        }
+      }
+    }
+  ]
+}

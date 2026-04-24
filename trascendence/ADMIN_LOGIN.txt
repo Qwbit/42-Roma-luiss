@@ -1,0 +1,65 @@
+╔════════════════════════════════════════╗
+║     🔑 ADMIN CREDENTIALS 🔑           ║
+╚════════════════════════════════════════╝
+
+Email:    admin@pong.com
+Password: admin123
+Role:     admin
+
+╔════════════════════════════════════════╗
+║     🚀 QUICK START 🚀                 ║
+╚════════════════════════════════════════╝
+
+1. Restart services:
+   ./restart-full.sh
+
+2. Login:
+   https://localhost
+   Use credentials above
+
+3. Go to Admin page:
+   https://localhost/admin
+
+4. Test:
+   - Create tournaments
+   - Delete ANY tournament (admin power!)
+   - Join/Leave tournaments
+
+╔════════════════════════════════════════╗
+║     ⚠️  IMPORTANT NOTES ⚠️            ║
+╚════════════════════════════════════════╝
+
+- Admin can delete ANY tournament
+- Admin can delete tournaments in progress
+- Regular users can only delete their own
+- Backend validates all permissions
+- Change password in production!
+
+╔════════════════════════════════════════╗
+║     🧪 TEST COMMANDS 🧪               ║
+╚════════════════════════════════════════╝
+
+# Test login
+curl -sk -X POST https://localhost/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email": "admin@pong.com", "password": "admin123"}' \
+  | jq '.'
+
+# Get tournaments
+curl -sk https://localhost/api/tournaments | jq '.'
+
+# Check health
+curl -sk https://localhost/api/health | jq '.'
+
+╔════════════════════════════════════════╗
+║     📝 WHAT'S NEW 📝                  ║
+╚════════════════════════════════════════╝
+
+✅ Role system (user/admin/moderator)
+✅ Admin can delete any tournament
+✅ Auto-refresh after join/leave
+✅ Fixed "Anonymous" creator issue
+✅ Backend permission validation
+✅ Improved logging and debugging
+
+Enjoy! 🎮

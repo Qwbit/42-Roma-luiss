@@ -1,0 +1,38 @@
+ ✔ Container ft-transcendence-logstash       Healthy                                                                                                                                                                                                                   0.1s
+ ✔ Container ft-transcendence-game           Started                                                                                                                                                                                                                   0.1s
+ ✔ Container ft-transcendence-auth           Started                                                                                                                                                                                                                   0.1s
+ ✔ Container ft-transcendence-kibana         Started                                                                                                                                                                                                                   0.1s
+ ✔ Container ft-transcendence-gateway        Started                                                                                                                                                                                                                   0.1s
+ ✔ Container ft-transcendence-proxy          Started                                                                                                                                                                                                                   0.1s
+Waiting for database initialization (this takes ~30 seconds)...
+
+✅ ft_transcendence is ready with clean database!
+
+👤 Admin Login:
+   Email: admin@pong.com
+   Password: admin123
+
+🎮 Frontend: https://localhost
+🔌 API: https://localhost/api
+
+Verifying database migrations...
+ done
+server started
+CREATE DATABASE
+
+
+/usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/01-init.sql
+psql: error: /docker-entrypoint-initdb.d/01-init.sql: Permission denied
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2025-12-10 12:27:34.610 UTC [1] LOG:  starting PostgreSQL 14.20 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2025-12-10 12:27:34.610 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2025-12-10 12:27:34.610 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2025-12-10 12:27:34.620 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2025-12-10 12:27:34.634 UTC [28] LOG:  database system was interrupted; last known up at 2025-12-10 12:27:33 UTC
+2025-12-10 12:27:34.879 UTC [28] LOG:  database system was not properly shut down; automatic recovery in progress
+2025-12-10 12:27:34.883 UTC [28] LOG:  redo starts at 0/1708DB8
+2025-12-10 12:27:34.884 UTC [28] LOG:  invalid record length at 0/1708EB0: wanted 24, got 0
+2025-12-10 12:27:34.885 UTC [28] LOG:  redo done at 0/1708E68 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2025-12-10 12:27:34.940 UTC [1] LOG:  database system is ready to accept connections

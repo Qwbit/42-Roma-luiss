@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WebSocket Test</title>
+    <style>
+        body {
+            font-family: monospace;
+            padding: 20px;
+            background: #1a1a1a;
+            color: #00ff00;
+        }
+        #log {
+            background: #000;
+            padding: 10px;
+            border: 1px solid #00ff00;
+            height: 500px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+        button {
+            margin: 5px;
+            padding: 10px 20px;
+            background: #00ff00;
+            color: #000;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #00cc00;
+        }
+        input {
+            padding: 5px;
+            margin: 5px;
+            background: #333;
+            color: #00ff00;
+            border: 1px solid #00ff00;
+        }
+    </style>
+</head>
+<body>
+    <h1>WebSocket Game Service Test</h1>
+    
+    <div>
+        <input type="text" id="roomId" placeholder="Room ID" value="test_room_123">
+        <input type="text" id="playerId" placeholder="Player ID" value="test_player_1">
+        <button onclick="connect()">Connect</button>
+        <button onclick="disconnect()">Disconnect</button>
+    </div>
+    
+    <div>
+        <button onclick="sendInput('up')">Send UP</button>
+        <button onclick="sendInput('down')">Send DOWN</button>
+        <button onclick="sendInput('stop')">Send STOP</button>
+        <button onclick="clearLog()">Clear Log</button>
+    </div>
+    
+    <div id="log"></div>
+
+    <script>
+        let ws = null;
+        let messageCount = 0;
+        let gameStateCount = 0;
+
+        function log(message, data) {
+            const logDiv = document.getElementById('log');
+            const timestamp = new Date().toISOString().split('T')[1].split('.')[0];
+            let logMessage = `[${timestamp}] ${message}`;
+            
+            if (data) {
+                logMessage += '\n' + JSON.stringify(data, null, 2);
+            }
+            
+            logDiv.textContent += logMessage + '\n\n';
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        function connect() {
+            const roomId = document.getElementById('roomId').value;
+            const playerId = document.getElementById('playerId').value;
+            
+            if (ws) {
+                log('Already connected');
+                return;
+            }
+
+            const wsUrl = `wss://localhost/ws/game/${roomId}?playerId=${playerId}`;
+            log('Connecting to: ' + wsUrl);
+
+            ws = new WebSocket(wsUrl);
+
+            ws.onopen = () => {
+                log('✅ Connected!');
+            };
+
+            ws.onmessage = (event) => {
+                messageCount++;
+                
+                try {
+                    const message = JSON.parse(event.data);
+                    
+                    if (message.type === 'gameState') {
+                        gameStateCount++;
+                        if (gameStateCount % 60 === 0) {
+                            log(`📊 Received ${gameStateCount} game states (${messageCount} total messages)`);
+                        }
+                        // Log first game state in detail
+                        if (gameStateCount === 1) {
+                            log('🎮 First Game State:', message);
+                        }
+                    } else {
+                        log('📨 Message: ' + message.type, message);
+                    }
+                } catch (error) {
+                    log('❌ Parse error:', error.message);
+                    log('Raw data:', event.data);
+                }
+            };
+
+            ws.onerror = (error) => {
+                log('❌ WebSocket Error:', error);
+            };
+
+            ws.onclose = (event) => {
+                log(`🔌 Disconnected: ${event.code} - ${event.reason}`);
+                ws = null;
+            };
+        }
+
+        function disconnect() {
+            if (ws) {
+                ws.close();
+                ws = null;
+                log('Disconnecting...');
+            }
+        }
+
+        function sendInput(action) {
+            if (!ws || ws.readyState !== WebSocket.OPEN) {
+                log('❌ Not connected');
+                return;
+            }
+
+            const playerId = document.getElementById('playerId').value;
+            const message = {
+                type: 'input',
+                data: {
+                    action: action,
+                    playerId: playerId,
+                    timestamp: Date.now()
+                }
+            };
+
+            ws.send(JSON.stringify(message));
+            log('⬆️ Sent input: ' + action);
+        }
+
+        function clearLog() {
+            document.getElementById('log').textContent = '';
+            messageCount = 0;
+            gameStateCount = 0;
+        }
+
+        // Auto-connect on load
+        window.onload = () => {
+            log('🚀 WebSocket Test Ready');
+            log('Instructions:');
+            log('1. Click Connect to join a room');
+            log('2. Open another browser tab with different Player ID');
+            log('3. Both players connect to same Room ID');
+            log('4. Game should start automatically when 2 players join');
+            log('');
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Pong game representation -->
+  <rect width="32" height="32" fill="#1a1a1a"/>
+
+  <!-- Game border -->
+  <rect x="2" y="4" width="28" height="24" fill="none" stroke="#00ff00" stroke-width="1"/>
+
+  <!-- Left paddle -->
+  <rect x="4" y="12" width="2" height="8" fill="#00ff00"/>
+
+  <!-- Right paddle -->
+  <rect x="26" y="12" width="2" height="8" fill="#00ff00"/>
+
+  <!-- Ball -->
+  <circle cx="16" cy="16" r="2" fill="#00ff00"/>
+
+  <!-- Center line -->
+  <line x1="16" y1="4" x2="16" y2="28" stroke="#00ff00" stroke-width="1" stroke-dasharray="2,2" opacity="0.5"/>
+
+  <!-- Score indicators -->
+  <text x="10" y="8" fill="#00ff00" font-family="monospace" font-size="4">0</text>
+  <text x="22" y="8" fill="#00ff00" font-family="monospace" font-size="4">0</text>
+</svg>

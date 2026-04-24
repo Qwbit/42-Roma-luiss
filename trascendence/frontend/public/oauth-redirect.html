@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OAuth Redirect</title>
+</head>
+<body>
+    <h1>OAuth Success!</h1>
+    <p>Login completato con successo!</p>
+    <script>
+        // Get URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const code = urlParams.get('code');
+        const state = urlParams.get('state');
+        const error = urlParams.get('error');
+
+        console.log('OAuth callback received:', { code: !!code, state: !!state, error });
+
+        if (error) {
+            document.body.innerHTML = '<h1>OAuth Error</h1><p>' + error + '</p>';
+        } else if (code && state) {
+            document.body.innerHTML = '<h1>OAuth Success!</h1><p>Code: ' + code.substring(0, 10) + '...</p><p>State: ' + state + '</p>';
+
+            // Redirect to homepage after 2 seconds
+            setTimeout(() => {
+                window.location.href = 'https://localhost/?oauth_success=true';
+            }, 2000);
+        } else {
+            document.body.innerHTML = '<h1>OAuth Error</h1><p>Missing parameters</p>';
+        }
+    </script>
+</body>
+</html>

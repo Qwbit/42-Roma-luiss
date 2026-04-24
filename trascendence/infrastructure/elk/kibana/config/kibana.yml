@@ -1,0 +1,55 @@
+# Kibana configuration for ft_transcendence
+
+# Server settings
+server.name: "ft-transcendence-kibana"
+server.host: "0.0.0.0"
+server.port: 5601
+server.basePath: ""
+server.rewriteBasePath: false
+
+# Elasticsearch connection
+elasticsearch.hosts: ["http://elasticsearch:9200"]
+elasticsearch.requestTimeout: 30000
+elasticsearch.shardTimeout: 30000
+elasticsearch.pingTimeout: 1500
+
+# Security (disabled for development)
+xpack.security.enabled: false
+xpack.encryptedSavedObjects.encryptionKey: "ft-transcendence-kibana-encryption-key-32-chars"
+
+# Monitoring
+xpack.monitoring.ui.container.elasticsearch.enabled: false
+xpack.monitoring.kibana.collection.enabled: false
+
+# Features
+xpack.ml.enabled: false
+xpack.watcher.enabled: false
+xpack.graph.enabled: false
+xpack.reporting.enabled: false
+
+# Logging
+logging.appenders.default.type: console
+logging.appenders.default.layout.type: json
+logging.appenders.file.type: file
+logging.appenders.file.fileName: /usr/share/kibana/logs/kibana.log
+logging.appenders.file.layout.type: json
+logging.root.appenders: [default, file]
+logging.root.level: info
+
+# Default index pattern
+kibana.defaultAppId: "discover"
+kibana.index: ".kibana"
+
+# UI settings
+map.includeElasticMapsService: false
+telemetry.enabled: false
+telemetry.optIn: false
+
+# Data views
+data.search.timeout: 30000
+
+# Saved objects
+savedObjects.maxImportPayloadBytes: 26214400
+
+# Development settings
+status.allowAnonymous: true

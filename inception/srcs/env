@@ -1,0 +1,16 @@
+# Domain
+DOMAIN_NAME=dbaldoni.42.fr
+
+# MariaDB
+MYSQL_ROOT_PASSWORD=1234
+MYSQL_DATABASE=wordpress
+MYSQL_USER=wp_user  
+MYSQL_PASSWORD=123456
+
+# WordPress
+WP_ADMIN_USER=wp_boss
+WP_ADMIN_PASSWORD=secure_admin_password
+WP_ADMIN_EMAIL=admin@dbaldoni.42.fr
+WP_USER=regular_user
+WP_USER_PASSWORD=1234
+WP_USER_EMAIL=dbaldoni@student.42roma.it

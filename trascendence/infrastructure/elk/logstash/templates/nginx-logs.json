@@ -1,0 +1,55 @@
+{
+  "index_patterns": ["nginx-logs-*"],
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0,
+      "index.refresh_interval": "5s"
+    },
+    "mappings": {
+      "properties": {
+        "@timestamp": {
+          "type": "date"
+        },
+        "clientip": {
+          "type": "ip"
+        },
+        "ident": {
+          "type": "keyword"
+        },
+        "auth": {
+          "type": "keyword"
+        },
+        "timestamp": {
+          "type": "date",
+          "format": "dd/MMM/yyyy:HH:mm:ss Z"
+        },
+        "verb": {
+          "type": "keyword"
+        },
+        "request": {
+          "type": "text",
+          "analyzer": "standard"
+        },
+        "httpversion": {
+          "type": "keyword"
+        },
+        "response": {
+          "type": "integer"
+        },
+        "bytes": {
+          "type": "integer"
+        },
+        "referrer": {
+          "type": "text"
+        },
+        "agent": {
+          "type": "text"
+        },
+        "responsetime": {
+          "type": "float"
+        }
+      }
+    }
+  }
+}

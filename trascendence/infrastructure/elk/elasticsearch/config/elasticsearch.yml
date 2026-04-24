@@ -1,0 +1,43 @@
+# Elasticsearch configuration for ft-transcendence
+
+# Cluster settings
+cluster.name: ft-transcendence-cluster
+node.name: ft-transcendence-node
+
+# Network settings
+network.host: 0.0.0.0
+http.port: 9200
+transport.port: 9300
+
+# Discovery settings (single node)
+discovery.type: single-node
+
+# Security settings (disabled for development)
+xpack.security.enabled: false
+xpack.monitoring.collection.enabled: false
+xpack.ml.enabled: false
+xpack.watcher.enabled: false
+
+# Memory settings
+bootstrap.memory_lock: true
+
+# Path settings
+path.data: /usr/share/elasticsearch/data
+path.logs: /usr/share/elasticsearch/logs
+
+# Index settings
+action.auto_create_index: true
+action.destructive_requires_name: false
+
+# HTTP settings
+http.cors.enabled: true
+http.cors.allow-origin: "*"
+http.cors.allow-methods: OPTIONS, HEAD, GET, POST, PUT, DELETE
+http.cors.allow-headers: X-Requested-With, X-Auth-Token, Content-Type, Content-Length, Authorization
+
+# Logging
+logger.level: INFO
+logger.org.elasticsearch.discovery: DEBUG
+
+# Index lifecycle management
+indices.lifecycle.poll_interval: 10m

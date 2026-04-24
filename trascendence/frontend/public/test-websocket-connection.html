@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WebSocket Connection Test</title>
+    <style>
+        body { font-family: monospace; padding: 20px; background: #1a1a1a; color: #00ff00; }
+        #log { background: #000; padding: 10px; border: 1px solid #00ff00; height: 400px; overflow-y: auto; white-space: pre-wrap; }
+        button { margin: 5px; padding: 10px 20px; background: #00ff00; color: #000; border: none; cursor: pointer; }
+        input { padding: 5px; margin: 5px; background: #333; color: #00ff00; border: 1px solid #00ff00; }
+    </style>
+</head>
+<body>
+    <h1>WebSocket Connection Test</h1>
+
+    <div>
+        <input type="text" id="roomId" placeholder="Room ID" value="room_1762166706829_6rl758qwa">
+        <input type="text" id="playerId" placeholder="Player ID" value="test_player_1">
+        <input type="text" id="playerName" placeholder="Player Name" value="TestPlayer">
+        <button onclick="testConnection()">Test Connection</button>
+        <button onclick="clearLog()">Clear Log</button>
+    </div>
+
+    <div id="log"></div>
+
+    <script>
+        let ws = null;
+
+        function log(message) {
+            const logDiv = document.getElementById('log');
+            const timestamp = new Date().toISOString().split('T')[1].split('.')[0];
+            logDiv.textContent += `[${timestamp}] ${message}\n`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        function clearLog() {
+            document.getElementById('log').textContent = '';
+        }
+
+        function testConnection() {
+            const roomId = document.getElementById('roomId').value;
+            const playerId = document.getElementById('playerId').value;
+            const playerName = document.getElementById('playerName').value;
+
+            if (ws) {
+                log('Closing existing connection...');
+                ws.close();
+                ws = null;
+            }
+
+            // Construct WebSocket URL dynamically
+            const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const host = window.location.host;
+            const wsUrl = `${protocol}//${host}/ws/game/${roomId}?playerId=${playerId}&playerName=${encodeURIComponent(playerName)}`;
+
+            log(`Attempting to connect to: ${wsUrl}`);
+
+            ws = new WebSocket(wsUrl);
+
+            ws.onopen = () => {
+                log('✅ WebSocket OPENED successfully!');
+                log(`ReadyState: ${ws.readyState} (OPEN=${WebSocket.OPEN})`);
+
+                // Send a test message
+                setTimeout(() => {
+                    if (ws && ws.readyState === WebSocket.OPEN) {
+                        log('Sending ping message...');
+                        ws.send(JSON.stringify({ type: 'ping', data: { timestamp: Date.now() } }));
+                    }
+                }, 1000);
+            };
+
+            ws.onmessage = (event) => {
+                try {
+                    const message = JSON.parse(event.data);
+                    log(`📨 Received: ${message.type} - ${JSON.stringify(message.data)}`);
+                } catch (error) {
+                    log(`📨 Received (raw): ${event.data}`);
+                }
+            };
+
+            ws.onerror = (error) => {
+                log(`❌ WebSocket ERROR: ${error}`);
+                log(`Error event:`, error);
+            };
+
+            ws.onclose = (event) => {
+                log(`🔌 WebSocket CLOSED: code=${event.code}, reason="${event.reason}", wasClean=${event.wasClean}`);
+
+                const closeReasons = {
+                    1000: 'Normal closure',
+                    1001: 'Going away',
+                    1002: 'Protocol error',
+                    1003: 'Unsupported data',
+                    1005: 'No status received',
+                    1006: 'Abnormal closure',
+                    1007: 'Invalid frame payload data',
+                    1008: 'Policy violation',
+                    1009: 'Message too big',
+                    1010: 'Mandatory extension',
+                    1011: 'Internal server error',
+                    1015: 'TLS handshake'
+                };
+
+                const reasonText = closeReasons[event.code] || 'Unknown';
+                log(`Close code ${event.code} means: ${reasonText}`);
+
+                ws = null;
+            };
+
+            // Set a timeout to check connection status
+            setTimeout(() => {
+                if (ws) {
+                    log(`Connection status after 5s: readyState=${ws.readyState}`);
+                    if (ws.readyState === WebSocket.CONNECTING) {
+                        log('⚠️ Still connecting after 5 seconds...');
+                    } else if (ws.readyState === WebSocket.CLOSED) {
+                        log('❌ Connection closed within 5 seconds');
+                    }
+                }
+            }, 5000);
+        }
+
+        // Auto-run test on load
+        window.onload = () => {
+            log('🚀 WebSocket Test Page Ready');
+            log('Click "Test Connection" to start the test');
+        };
+    </script>
+</body>
+</html>

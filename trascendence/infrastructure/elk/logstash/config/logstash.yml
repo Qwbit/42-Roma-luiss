@@ -1,0 +1,32 @@
+# Logstash configuration for ft-transcendence
+
+# Path settings
+path.config: /usr/share/logstash/pipeline
+path.logs: /usr/share/logstash/logs
+path.data: /usr/share/logstash/data
+
+# Pipeline settings
+pipeline.workers: 2
+pipeline.batch.size: 125
+pipeline.batch.delay: 50
+
+# Config reload settings
+config.reload.automatic: true
+config.reload.interval: 3s
+
+# Monitoring settings
+xpack.monitoring.enabled: false
+
+# Logging settings
+log.level: info
+
+# Queue settings
+queue.type: memory
+
+# API settings
+api.enabled: true
+api.http.host: "0.0.0.0"
+api.http.port: 9600
+
+# Node settings
+node.name: "ft-transcendence-logstash"

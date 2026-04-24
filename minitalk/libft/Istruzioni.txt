@@ -1,0 +1,91 @@
+ft_atoi: Converte una stringa in un intero.
+ft_isalpha: Verifica se un carattere è una lettera dell'alfabeto.
+ft_itoa: Converte un intero in una stringa.
+ft_lstdelone: Cancella un singolo elemento di una lista collegata.
+ft_lstnew: Crea un nuovo elemento per una lista collegata.
+ft_memcpy: Copia una serie di byte da una zona di memoria a un'altra.
+ft_putendl_fd: Stampa una stringa seguita da un newline su un file descriptor.
+ft_strchr: Cerca la prima occorrenza di un carattere in una stringa.
+ft_strlcat: Concatena due stringhe con una dimensione massima.
+ft_strncmp: Confronta due stringhe fino a una data lunghezza.
+ft_substr: Estrae una sottostringa da una stringa.
+libft.h: Header contenente le dichiarazioni delle funzioni e delle strutture dati.
+ft_bzero: Imposta a zero una serie di byte in una zona di memoria.
+ft_isascii: Verifica se un carattere è un carattere ASCII.
+ft_lstadd_back: Aggiunge un elemento alla fine di una lista collegata.
+ft_lstiter: Itera su una lista collegata e applica una funzione a ciascun elemento.
+ft_lstsize: Restituisce il numero di elementi in una lista collegata.
+ft_memmove: Copia una serie di byte da una zona di memoria a un'altra, gestendo sovrapposizioni.
+ft_putnbr_fd: Stampa un numero su un file descriptor.
+ft_strdup: Duplica una stringa in una nuova allocazione di memoria.
+ft_strlcpy: Copia una stringa con una dimensione massima.
+ft_strnstr: Cerca una sottostringa in una stringa con una dimensione massima.
+ft_tolower: Converte un carattere in minuscolo.
+Makefile: File di configurazione per la compilazione del progetto.
+ft_calloc: Alloca e inizializza una zona di memoria.
+ft_isdigit: Verifica se un carattere è un numero.
+ft_lstadd_front: Aggiunge un elemento all'inizio di una lista collegata.
+ft_lstlast: Restituisce l'ultimo elemento di una lista collegata.
+ft_memchr: Cerca un byte specifico in una zona di memoria.
+ft_memset: Imposta una serie di byte in una zona di memoria a un valore specifico.
+ft_putchar_fd: Stampa un carattere su un file descriptor.
+ft_putstr_fd: Stampa una stringa su un file descriptor.
+ft_split: Suddivide una stringa in un array di stringhe in base a un delimitatore.
+ft_striteri: Applica una funzione a ciascun carattere di una stringa con l'indice.
+ft_strlen: Restituisce la lunghezza di una stringa.
+ft_strrchr: Cerca l'ultima occorrenza di un carattere.
+ft_toupper: Converte un carattere in maiuscolo.
+
+PROTOTIPI: 
+
+// Funzioni di manipolazione della memoria
+void *ft_memset(void *b, int c, size_t len);
+void ft_bzero(void *s, size_t n);
+void *ft_memcpy(void *dst, const void *src, size_t n);
+void *ft_memccpy(void *dst, const void *src, int c, size_t n);
+void *ft_memmove(void *dst, const void *src, size_t len);
+void *ft_memchr(const void *s, int c, size_t n);
+int ft_memcmp(const void *s1, const void *s2, size_t n);
+void *ft_calloc(size_t count, size_t size);
+
+// Funzioni di manipolazione delle stringhe
+size_t ft_strlen(const char *s);
+char *ft_strchr(const char *s, int c);
+char *ft_strrchr(const char *s, int c);
+int ft_strcmp(const char *s1, const char *s2);
+int ft_strncmp(const char *s1, const char *s2, size_t n);
+char *ft_strcpy(char *dst, const char *src);
+char *ft_strncpy(char *dst, const char *src, size_t len);
+char *ft_strcat(char *dst, const char *src);
+char *ft_strncat(char *dst, const char *src, size_t n);
+size_t ft_strlcat(char *dst, const char *src, size_t size);
+char *ft_strdup(const char *s1);
+char *ft_strndup(const char *s1, size_t n);
+char *ft_strstr(const char *haystack, const char *needle);
+char *ft_strnstr(const char *haystack, const char *needle, size_t len);
+
+// Funzioni di manipolazione dei caratteri
+int ft_isalpha(int c);
+int ft_isdigit(int c);
+int ft_isalnum(int c);
+int ft_isascii(int c);
+int ft_isprint(int c);
+int ft_toupper(int c);
+int ft_tolower(int c);
+
+// Funzioni di manipolazione delle liste collegate
+typedef struct s_list
+{
+    void *content;
+    struct s_list *next;
+} t_list;
+
+t_list *ft_lstnew(void *content);
+void ft_lstadd_front(t_list **lst, t_list *new);
+int ft_lstsize(t_list *lst);
+t_list *ft_lstlast(t_list *lst);
+void ft_lstadd_back(t_list **lst, t_list *new);
+void ft_lstdelone(t_list *lst, void (*del)(void *));
+void ft_lstclear(t_list **lst, void (*del)(void *));
+void ft_lstiter(t_list *lst, void (*f)(void *));
+t_list *ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *));
